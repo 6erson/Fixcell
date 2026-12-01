@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport name="FacturaFixcell" pageWidth="595" pageHeight="842" columnWidth="515" leftMargin="40" rightMargin="40" topMargin="36" bottomMargin="36">
+    <style name="Base" default="true" fontName="SansSerif" fontSize="10.0" forecolor="#172C41"/>
+    <style name="Titulo" style="Base" fontSize="22.0" bold="true"/>
+    <style name="Encabezado" style="Base" bold="true" forecolor="#245C85"/>
+    <parameter name="Numero" class="java.lang.String"/>
+    <parameter name="Fecha" class="java.lang.String"/>
+    <parameter name="Orden" class="java.lang.String"/>
+    <parameter name="Cliente" class="java.lang.String"/>
+    <parameter name="Contacto" class="java.lang.String"/>
+    <parameter name="Equipo" class="java.lang.String"/>
+    <parameter name="Pago" class="java.lang.String"/>
+    <parameter name="Subtotal" class="java.math.BigDecimal"/>
+    <parameter name="Total" class="java.math.BigDecimal"/>
+    <field name="Descripcion" class="java.lang.String"/>
+    <field name="Cantidad" class="java.math.BigDecimal"/>
+    <field name="Precio" class="java.math.BigDecimal"/>
+    <field name="Importe" class="java.math.BigDecimal"/>
+    <title height="160">
+        <element kind="staticText" style="Titulo" x="0" y="0" width="180" height="32"><text>FIXCELL</text></element>
+        <element kind="textField" style="Titulo" hTextAlign="Right" x="185" y="0" width="330" height="32"><expression>"Factura " + $P{Numero}</expression></element>
+        <element kind="textField" hTextAlign="Right" x="240" y="36" width="275" height="19"><expression>$P{Fecha}</expression></element>
+        <element kind="line" x="0" y="56" width="515" height="1"/>
+        <element kind="textField" x="0" y="69" width="515" height="17"><expression>"Orden: " + $P{Orden}</expression></element>
+        <element kind="textField" x="0" y="87" width="515" height="17"><expression>"Cliente: " + $P{Cliente}</expression></element>
+        <element kind="textField" x="0" y="105" width="515" height="17"><expression>$P{Contacto}</expression></element>
+        <element kind="textField" x="0" y="123" width="515" height="17"><expression>"Equipo: " + $P{Equipo}</expression></element>
+        <element kind="textField" x="0" y="141" width="515" height="17"><expression>"Forma de pago: " + $P{Pago}</expression></element>
+    </title>
+    <columnHeader height="26">
+        <element kind="staticText" style="Encabezado" x="0" y="2" width="230" height="19"><text>Descripción</text></element>
+        <element kind="staticText" style="Encabezado" hTextAlign="Right" x="230" y="2" width="65" height="19"><text>Cantidad</text></element>
+        <element kind="staticText" style="Encabezado" hTextAlign="Right" x="295" y="2" width="110" height="19"><text>Precio unitario</text></element>
+        <element kind="staticText" style="Encabezado" hTextAlign="Right" x="405" y="2" width="110" height="19"><text>Importe</text></element>
+        <element kind="line" x="0" y="22" width="515" height="1"/>
+    </columnHeader>
+    <detail>
+        <band height="22">
+            <element kind="textField" textAdjust="StretchHeight" x="0" y="2" width="225" height="18"><expression>$F{Descripcion}</expression></element>
+            <element kind="textField" blankWhenNull="true" pattern="#,##0.##" hTextAlign="Right" x="230" y="2" width="65" height="18"><expression>$F{Cantidad}</expression></element>
+            <element kind="textField" blankWhenNull="true" pattern="'L. '#,##0.00" hTextAlign="Right" x="295" y="2" width="110" height="18"><expression>$F{Precio}</expression></element>
+            <element kind="textField" blankWhenNull="true" pattern="'L. '#,##0.00" hTextAlign="Right" x="405" y="2" width="110" height="18"><expression>$F{Importe}</expression></element>
+        </band>
+    </detail>
+    <summary height="62" splitType="Prevent">
+        <element kind="line" x="0" y="8" width="515" height="1"/>
+        <element kind="staticText" x="305" y="18" width="100" height="18"><text>Subtotal</text></element>
+        <element kind="textField" pattern="'L. '#,##0.00" hTextAlign="Right" x="405" y="18" width="110" height="18"><expression>$P{Subtotal}</expression></element>
+        <element kind="staticText" style="Encabezado" x="305" y="40" width="100" height="18"><text>Total</text></element>
+        <element kind="textField" style="Encabezado" pattern="'L. '#,##0.00" hTextAlign="Right" x="405" y="40" width="110" height="18"><expression>$P{Total}</expression></element>
+    </summary>
+</jasperReport>

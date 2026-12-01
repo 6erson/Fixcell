@@ -22,4 +22,17 @@ boolean activoMenu = paginaActiva.equals(enlaceMenu[0]) || (paginaActiva.equals(
 <a href="<%= enlaceMenu[0] %>" class="<%= activoMenu ? "active" : "" %>" <%= activoMenu ? "aria-current=\"page\"" : "" %>><span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="<%= enlaceMenu[2] %>"/></svg></span><%= enlaceMenu[1] %></a>
 <% } %>
 </nav>
-<div class="sidebar-bottom"><div class="admin-info"><div class="admin-avatar" aria-hidden="true">A</div><div><div class="admin-name"><%= nombreMenuSeguro %></div><div class="admin-role">Administración</div></div></div><form action="LogoutServlet" method="post"><button class="logout-button" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H4V3h5M10 12h11m-4-4 4 4-4 4"/></svg>Cerrar sesión</button></form></div>
+<div class="sidebar-bottom"><div class="admin-info"><div class="admin-avatar" aria-hidden="true">A</div><div><div class="admin-name"><%= nombreMenuSeguro %></div><div class="admin-role">Administración</div></div></div><button class="logout-button" type="button" aria-haspopup="dialog"
+        onclick="document.getElementById('logoutDialog').showModal()">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H4V3h5M10 12h11m-4-4 4 4-4 4"/></svg>
+    Cerrar sesión
+</button>
+</div>
+<dialog id="logoutDialog" class="logout-dialog" aria-labelledby="logoutTitle" aria-describedby="logoutDescription">
+    <h2 id="logoutTitle">¿Quieres cerrar sesión?</h2>
+    <p id="logoutDescription">Volverás a la pantalla de inicio de sesión.</p>
+    <form action="LogoutServlet" method="post" class="logout-dialog-actions">
+        <button type="submit" formmethod="dialog" class="btn btn-secondary" autofocus>Cancelar</button>
+        <button type="submit" class="btn btn-danger">Cerrar sesión</button>
+    </form>
+</dialog>

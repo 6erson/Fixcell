@@ -92,7 +92,7 @@
     <title>FIXCELL | Inventario</title>
 
     
-<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/app.css?v=sesion-3">
 <script src="assets/app.js" defer></script>
 </head>
 

@@ -1388,3 +1388,32 @@ td small {
 .stock-low { color:#8a5a12; }
 .stock-number.stock-empty { color:#a43832;font-size:12px;font-weight:600; }
 .stock-cell .stock-caption { font-size:10px;color:#748595;white-space:nowrap; }
+
+.state.is-delivered,.state-badge.is-delivered {
+  background:#edf6f1;
+  color:#2b7353;
+  border-color:#d5e9dc;
+}
+
+.logout-dialog {
+  position:fixed;
+  inset:0;
+  margin:auto;
+  width:min(390px,calc(100% - 32px));
+  padding:24px;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--paper);
+  color:var(--ink);
+  box-shadow:0 16px 48px #10223133;
+}
+.logout-dialog::backdrop { background:#10223199; }
+.logout-dialog h2 { font-size:19px; }
+.logout-dialog p { margin-top:8px;color:var(--muted); }
+.logout-dialog-actions {
+  display:flex;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:22px;
+}

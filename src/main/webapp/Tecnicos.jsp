@@ -48,7 +48,7 @@ boolean errorCampos = Boolean.TRUE.equals(request.getAttribute("errorCampos"));
     <title>FIXCELL | Técnicos</title>
 
     
-<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/app.css?v=sesion-3">
 <script src="assets/app.js" defer></script>
 </head>
 

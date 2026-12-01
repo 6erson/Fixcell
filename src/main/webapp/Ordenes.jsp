@@ -221,7 +221,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FIXCELL | Órdenes</title>
     
-<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/app.css?v=sesion-3">
 <script src="assets/app.js" defer></script>
 </head>
 <body class="page-orders">
@@ -261,7 +261,7 @@
                     <div class="table-container"><table><thead><tr><th>Orden / garantía</th><th>Fecha</th><th>Cliente</th><th>Equipo</th><th>Técnico</th><th>Estado</th></tr></thead><tbody id="tablaOrdenes">
                         <% if (ordenes.isEmpty()) { %><tr><td colspan="6" class="empty">No hay órdenes registradas.</td></tr><% } else { for (Map<String,String> o : ordenes) { %>
                         <tr><td><strong><a href="OrdenDetalle.jsp?numero=<%= java.net.URLEncoder.encode(o.get("numero"), "UTF-8") %>" style="color:#245c85;text-decoration:none"><%= o.get("numero") %></a></strong>
-                        <% if (!o.get("garantia").isEmpty()) { %><div class="warranty-badge <%= o.get("garantiaEstado") %>"><%= o.get("garantia") %><% if ("vigente".equals(o.get("garantiaEstado"))) { %> · VENCE <%= o.get("vence") %><% } %></div><% } else if ("GARANTIA".equals(o.get("tipo"))) { %><div class="warranty-badge garantia">Orden de garantía</div><% } %></td><td><%= o.get("fecha") %></td><td><%= o.get("cliente") %></td><td><%= o.get("equipo") %></td><td><%= o.get("tecnico") %></td><td><span class="state"><%= o.get("estado") %></span></td></tr>
+                        <% if (!o.get("garantia").isEmpty()) { %><div class="warranty-badge <%= o.get("garantiaEstado") %>"><%= o.get("garantia") %><% if ("vigente".equals(o.get("garantiaEstado"))) { %> · VENCE <%= o.get("vence") %><% } %></div><% } else if ("GARANTIA".equals(o.get("tipo"))) { %><div class="warranty-badge garantia">Orden de garantía</div><% } %></td><td><%= o.get("fecha") %></td><td><%= o.get("cliente") %></td><td><%= o.get("equipo") %></td><td><%= o.get("tecnico") %></td><td><span class="state<%= "ENTREGADO".equals(o.get("estado")) ? " is-delivered" : "" %>"><%= o.get("estado") %></span></td></tr>
                         <% } } %>
                     </tbody></table></div>
                 </div>

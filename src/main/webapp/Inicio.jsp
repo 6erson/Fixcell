@@ -35,7 +35,7 @@
     <title>FIXCELL | Inicio</title>
 
     
-<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/app.css?v=sesion-3">
     <link rel="stylesheet" href="assets/login.css">
 <script src="assets/app.js" defer></script>
 </head>
@@ -113,19 +113,19 @@
         <div class="section-heading">Resumen operativo</div>
         <section class="metrics">
             <a class="metric-card" href="Ordenes.jsp">
-                <div class="metric-top"><div class="metric-label">Órdenes del mes</div><div class="metric-symbol">▤</div></div>
+                <div class="metric-top"><div class="metric-label">Órdenes del mes</div></div>
                 <div class="metric-value"><%= ordenesMes %></div><div class="metric-note">Recibidas este mes</div>
             </a>
             <a class="metric-card" href="Ordenes.jsp">
-                <div class="metric-top"><div class="metric-label">Pendientes</div><div class="metric-symbol red">◷</div></div>
+                <div class="metric-top"><div class="metric-label">Pendientes</div></div>
                 <div class="metric-value red"><%= pendientes %></div><div class="metric-note">Pendientes de entrega</div>
             </a>
             <a class="metric-card" href="Ordenes.jsp">
-                <div class="metric-top"><div class="metric-label">Entregados</div><div class="metric-symbol green">✓</div></div>
+                <div class="metric-top"><div class="metric-label">Entregados</div></div>
                 <div class="metric-value green"><%= entregadosMes %></div><div class="metric-note">Entregados este mes</div>
             </a>
             <a class="metric-card" href="Facturacion.jsp">
-                <div class="metric-top"><div class="metric-label">Ingresos del mes</div><div class="metric-symbol purple">L.</div></div>
+                <div class="metric-top"><div class="metric-label">Ingresos del mes</div></div>
                 <div class="metric-value purple">L. <%= String.format(java.util.Locale.US, "%,.2f", ingresosMes) %></div><div class="metric-note">Cobros de reparaciones</div>
             </a>
         </section>
@@ -147,7 +147,7 @@
                     <div style="overflow-x:auto"><table class="activity-table">
                         <thead><tr><th>Orden</th><th>Fecha</th><th>Cliente</th><th>Equipo</th><th>Estado</th></tr></thead>
                         <tbody><% for (java.util.Map<String,String> o : actividad) { %>
-                        <tr><td><a href="OrdenDetalle.jsp?numero=<%= java.net.URLEncoder.encode(o.get("numero"), "UTF-8") %>"><%= o.get("numero") %></a></td><td><%= o.get("fecha") == null ? "" : o.get("fecha") %></td><td><%= o.get("cliente") == null ? "" : o.get("cliente") %></td><td><%= o.get("equipo") %></td><td><span class="state-badge"><%= o.get("estado") %></span></td></tr>
+                        <tr><td><a href="OrdenDetalle.jsp?numero=<%= java.net.URLEncoder.encode(o.get("numero"), "UTF-8") %>"><%= o.get("numero") %></a></td><td><%= o.get("fecha") == null ? "" : o.get("fecha") %></td><td><%= o.get("cliente") == null ? "" : o.get("cliente") %></td><td><%= o.get("equipo") %></td><td><span class="state-badge<%= "ENTREGADO".equals(o.get("estado")) ? " is-delivered" : "" %>"><%= o.get("estado") %></span></td></tr>
                         <% } %></tbody></table></div>
                     <% } %>
                 </div>

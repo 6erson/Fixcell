@@ -16,7 +16,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FIXCELL | Usuarios</title>
 
-<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/app.css?v=sesion-3">
 <script src="assets/app.js" defer></script>
 </head>
 <body class="page-users">

@@ -16,10 +16,10 @@ try(Connection con=hn.edu.fixcell.conexion.ConexionDB.getConexion();PreparedStat
 SimpleDateFormat sdf=new SimpleDateFormat("dd/MM/yyyy HH:mm");
 %>
 <!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FIXCELL | Detalle de Factura</title>
-<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/app.css?v=sesion-3">
 <script src="assets/app.js" defer></script>
 </head><body class="page-invoice-detail"><div class="layout"><aside class="sidebar"><jsp:include page="Menu.jsp"/></aside><main class="main">
-<header class="topbar"><div><div class="top-label">Administración</div><h1>Detalle de Factura</h1></div><div class="actions"><a class="btn secondary" href="Facturacion.jsp">Volver</a><%if(encontrada){%><button class="btn primary" onclick="window.print()">Imprimir / PDF</button><%}%></div></header>
+<header class="topbar"><div><div class="top-label">Administración</div><h1>Detalle de Factura</h1></div><div class="actions"><a class="btn secondary" href="Facturacion.jsp">Volver</a><%if(encontrada){%><a class="btn primary" target="_blank" rel="noopener" href="FacturaPdf?numero=<%= java.net.URLEncoder.encode(numeroFactura, java.nio.charset.StandardCharsets.UTF_8) %>">Abrir PDF</a><%}%></div></header>
 <%if(!encontrada){%><div class="panel"><div class="panel-content empty">No se encontró la factura solicitada.</div></div><%}else{%>
 <div class="section-heading">FACTURA · <%=escFactura(f.get("NumeroFactura"))%></div>
 <div class="panel"><div class="panel-header"><div class="panel-title">Información de factura</div><span class="badge <%= "GARANTIA".equals(f.get("TipoOrden"))?"warranty":"" %>"><%= "GARANTIA".equals(f.get("TipoOrden"))?"GARANTÍA":"REPARACIÓN" %></span></div><div class="panel-content"><div class="details">
